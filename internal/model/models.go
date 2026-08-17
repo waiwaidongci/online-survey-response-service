@@ -74,8 +74,9 @@ func NormalizeOptions(options []string) []string {
 		return []string{}
 	}
 
-	for i := range options {
-		options[i] = strings.TrimSpace(options[i])
+	normalized := make([]string, len(options))
+	for i, option := range options {
+		normalized[i] = strings.TrimSpace(option)
 	}
-	return options
+	return normalized
 }

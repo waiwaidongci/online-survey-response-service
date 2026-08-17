@@ -229,8 +229,6 @@ func validateAndNormalizeAnswers(questions []model.Question, answers map[string]
 }
 
 func normalizeAnswerValue(question model.Question, raw interface{}) (interface{}, bool, error) {
-	question.Options = model.NormalizeOptions(question.Options)
-
 	switch question.Type {
 	case model.QuestionSingle:
 		value, ok := raw.(string)
