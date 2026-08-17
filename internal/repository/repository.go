@@ -368,9 +368,9 @@ func mapDBError(err error) error {
 	if errors.As(err, &pgErr) {
 		switch pgErr.Code {
 		case "23505":
-			return fmt.Errorf("database constraint: %v", err)
+			return fmt.Errorf("database constraint: %w", ErrDuplicate)
 		case "23503":
-			return fmt.Errorf("database relation: %v", err)
+			return fmt.Errorf("database relation: %w", ErrNotFound)
 		}
 	}
 	return err
