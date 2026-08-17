@@ -23,7 +23,7 @@ func (s SurveyStatus) Valid() bool {
 }
 
 func (s SurveyStatus) Editable() bool {
-	return s == SurveyDraft || s == SurveyPublished
+	return s == SurveyDraft
 }
 
 type QuestionType string
