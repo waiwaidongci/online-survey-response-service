@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgconn"
@@ -367,9 +368,9 @@ func mapDBError(err error) error {
 	if errors.As(err, &pgErr) {
 		switch pgErr.Code {
 		case "23505":
-			return ErrDuplicate
+			return fmt.Errorf("database constraint: %v", err)
 		case "23503":
-			return ErrNotFound
+			return fmt.Errorf("database relation: %v", err)
 		}
 	}
 	return err

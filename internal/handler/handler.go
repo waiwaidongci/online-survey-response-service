@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"errors"
 	"net/http"
 	"strconv"
 
@@ -34,8 +33,7 @@ func respond(c *gin.Context, status int, body any) {
 }
 
 func respondError(c *gin.Context, err error) {
-	var appErr *apperror.AppError
-	if errors.As(err, &appErr) {
+	if appErr, ok := err.(*apperror.AppError); ok {
 		c.JSON(appErr.Status, appErr)
 		return
 	}

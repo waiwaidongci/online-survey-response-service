@@ -2,7 +2,6 @@ package service
 
 import (
 	"context"
-	"errors"
 	"strconv"
 	"strings"
 
@@ -22,7 +21,7 @@ func (s *SubmissionService) Submit(ctx context.Context, input SubmitInput) (*mod
 		if isContextError(err) {
 			return nil, err
 		}
-		if errors.Is(err, repository.ErrNotFound) {
+		if err == repository.ErrNotFound {
 			return nil, apperror.NotFound("survey_not_found", "survey not found")
 		}
 		return nil, apperror.Internal("get_survey_failed", "failed to get survey")
@@ -57,7 +56,7 @@ func (s *SubmissionService) Submit(ctx context.Context, input SubmitInput) (*mod
 		if isContextError(err) {
 			return nil, err
 		}
-		if errors.Is(err, repository.ErrDuplicate) {
+		if err == repository.ErrDuplicate {
 			return nil, apperror.Conflict("duplicate_submission", "user has already submitted this survey")
 		}
 		return nil, apperror.Internal("create_submission_failed", "failed to create submission")
@@ -70,7 +69,7 @@ func (s *SubmissionService) ListSubmissions(ctx context.Context, surveyID int64)
 		if isContextError(err) {
 			return nil, err
 		}
-		if errors.Is(err, repository.ErrNotFound) {
+		if err == repository.ErrNotFound {
 			return nil, apperror.NotFound("survey_not_found", "survey not found")
 		}
 		return nil, apperror.Internal("get_survey_failed", "failed to get survey")
@@ -92,7 +91,7 @@ func (s *SubmissionService) Stats(ctx context.Context, surveyID int64) (*StatsRe
 		if isContextError(err) {
 			return nil, err
 		}
-		if errors.Is(err, repository.ErrNotFound) {
+		if err == repository.ErrNotFound {
 			return nil, apperror.NotFound("survey_not_found", "survey not found")
 		}
 		return nil, apperror.Internal("get_survey_failed", "failed to get survey")
@@ -165,7 +164,7 @@ func (s *SubmissionService) Export(ctx context.Context, surveyID int64) (*Export
 		if isContextError(err) {
 			return nil, err
 		}
-		if errors.Is(err, repository.ErrNotFound) {
+		if err == repository.ErrNotFound {
 			return nil, apperror.NotFound("survey_not_found", "survey not found")
 		}
 		return nil, apperror.Internal("get_survey_failed", "failed to get survey")
