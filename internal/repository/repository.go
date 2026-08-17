@@ -107,6 +107,10 @@ func (r *PostgresRepository) SetSurveyStatus(
 	deadline *time.Time,
 	closedAt *time.Time,
 ) (*model.Survey, error) {
+	if !status.Editable() {
+		return nil, ErrNotFound
+	}
+
 	row := r.db.QueryRowContext(ctx, `
 		UPDATE surveys
 		SET status = $2, published_at = $3, deadline = $4, closed_at = $5

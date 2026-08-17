@@ -22,6 +22,10 @@ func (s SurveyStatus) Valid() bool {
 	}
 }
 
+func (s SurveyStatus) Editable() bool {
+	return s == SurveyDraft || s == SurveyPublished
+}
+
 type QuestionType string
 
 const (
