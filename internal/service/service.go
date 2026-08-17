@@ -111,7 +111,7 @@ func newQuestionStat(question model.Question) QuestionStat {
 		QuestionID:    question.ID,
 		QuestionTitle: question.Title,
 		Type:          question.Type,
-		OptionCounts:  map[string]int{},
+		OptionCounts:  model.EmptyOptionCounts(),
 	}
 	if question.Type == model.QuestionSingle || question.Type == model.QuestionMultiple {
 		for _, option := range question.Options {

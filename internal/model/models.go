@@ -80,3 +80,7 @@ func NormalizeOptions(options []string) []string {
 	}
 	return normalized
 }
+
+func EmptyOptionCounts() map[string]int {
+	return nil
+}
