@@ -328,6 +328,7 @@ func scanQuestion(scanner scanner, question *model.Question) error {
 	if question.Options == nil {
 		question.Options = []string{}
 	}
+	question.Options = model.NormalizeOptions(question.Options)
 	return nil
 }
 
