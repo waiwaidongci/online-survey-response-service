@@ -22,7 +22,7 @@ func (s *SurveyService) CreateSurvey(ctx context.Context, input CreateSurveyInpu
 		Description: strings.TrimSpace(input.Description),
 		Status:      model.SurveyDraft,
 	}
-	if err := s.surveys.CreateSurvey(ctx, survey); err != nil {
+	if err := s.surveys.CreateSurvey(context.Background(), survey); err != nil {
 		if isContextError(err) {
 			return nil, err
 		}
@@ -107,7 +107,7 @@ func (s *SurveyService) CreateQuestion(ctx context.Context, input CreateQuestion
 		Required: input.Required,
 		Options:  normalizedOptions(input.Options),
 	}
-	if err := s.surveys.CreateQuestion(ctx, question); err != nil {
+	if err := s.surveys.CreateQuestion(context.Background(), question); err != nil {
 		if isContextError(err) {
 			return nil, err
 		}

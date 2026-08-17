@@ -17,7 +17,7 @@ func (s *SubmissionService) Submit(ctx context.Context, input SubmitInput) (*mod
 		return nil, apperror.BadRequest("user_id_required", "user_id is required")
 	}
 
-	survey, err := s.surveys.GetSurvey(ctx, input.SurveyID)
+	survey, err := s.surveys.GetSurvey(context.Background(), input.SurveyID)
 	if err != nil {
 		if isContextError(err) {
 			return nil, err
