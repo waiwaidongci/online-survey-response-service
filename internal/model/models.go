@@ -70,12 +70,9 @@ type Submission struct {
 }
 
 func NormalizeOptions(options []string) []string {
-	if options == nil {
-		return []string{}
+	normalized := make([]string, len(options))
+	for i, option := range options {
+		normalized[i] = strings.TrimSpace(option)
 	}
-
-	for i := range options {
-		options[i] = strings.TrimSpace(options[i])
-	}
-	return options
+	return normalized
 }

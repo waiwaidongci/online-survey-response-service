@@ -105,7 +105,7 @@ func (s *SurveyService) CreateQuestion(ctx context.Context, input CreateQuestion
 		Title:    strings.TrimSpace(input.Title),
 		Type:     input.Type,
 		Required: input.Required,
-		Options:  input.Options,
+		Options:  model.NormalizeOptions(input.Options),
 	}
 	if err := s.surveys.CreateQuestion(ctx, question); err != nil {
 		if isContextError(err) {
@@ -139,7 +139,7 @@ func (s *SurveyService) UpdateQuestion(ctx context.Context, input UpdateQuestion
 	question.Title = strings.TrimSpace(input.Title)
 	question.Type = input.Type
 	question.Required = input.Required
-	question.Options = input.Options
+	question.Options = model.NormalizeOptions(input.Options)
 	if err := s.surveys.UpdateQuestion(ctx, question); err != nil {
 		if isContextError(err) {
 			return nil, err
@@ -273,8 +273,4 @@ func validateQuestion(title string, questionType model.QuestionType, options []s
 		}
 	}
 	return nil
-}
-
-func normalizedOptions(options []string) []string {
-	return model.NormalizeOptions(options)
 }
