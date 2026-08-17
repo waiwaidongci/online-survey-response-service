@@ -119,12 +119,7 @@ func (s *SubmissionService) Stats(ctx context.Context, surveyID int64) (*StatsRe
 	}
 
 	for _, question := range questions {
-		stat := QuestionStat{
-			QuestionID:    question.ID,
-			QuestionTitle: question.Title,
-			Type:          question.Type,
-			OptionCounts:  model.EmptyOptionCounts(),
-		}
+		stat := newQuestionStat(question)
 
 		for _, submission := range submissions {
 			raw, ok := submission.Answers[questionIDKey(question.ID)]
