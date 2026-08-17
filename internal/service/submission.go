@@ -27,7 +27,7 @@ func (s *SubmissionService) Submit(ctx context.Context, input SubmitInput) (*mod
 		}
 		return nil, apperror.Internal("get_survey_failed", "failed to get survey")
 	}
-	if !survey.Status.Editable() {
+	if survey.Status != model.SurveyPublished {
 		return nil, apperror.Conflict("survey_not_open", "survey is not open for submissions")
 	}
 	if survey.Deadline != nil && s.now().After(*survey.Deadline) {

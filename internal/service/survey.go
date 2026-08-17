@@ -68,7 +68,7 @@ func (s *SurveyService) UpdateSurvey(ctx context.Context, id int64, input Create
 	if err != nil {
 		return nil, err
 	}
-	if !survey.Status.Editable() {
+	if survey.Status != model.SurveyDraft {
 		return nil, apperror.Conflict("survey_not_editable", "only draft surveys can be edited")
 	}
 
@@ -96,7 +96,7 @@ func (s *SurveyService) CreateQuestion(ctx context.Context, input CreateQuestion
 	if err != nil {
 		return nil, err
 	}
-	if !survey.Status.Editable() {
+	if survey.Status != model.SurveyDraft {
 		return nil, apperror.Conflict("survey_not_editable", "only draft surveys can be edited")
 	}
 
@@ -132,7 +132,7 @@ func (s *SurveyService) UpdateQuestion(ctx context.Context, input UpdateQuestion
 	if err != nil {
 		return nil, err
 	}
-	if !survey.Status.Editable() {
+	if survey.Status != model.SurveyDraft {
 		return nil, apperror.Conflict("survey_not_editable", "only draft surveys can be edited")
 	}
 
@@ -161,7 +161,7 @@ func (s *SurveyService) DeleteQuestion(ctx context.Context, id int64) error {
 	if err != nil {
 		return err
 	}
-	if !survey.Status.Editable() {
+	if survey.Status != model.SurveyDraft {
 		return apperror.Conflict("survey_not_editable", "only draft surveys can be edited")
 	}
 
