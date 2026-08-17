@@ -42,7 +42,7 @@ func (s *SurveyService) ListSurveys(ctx context.Context) ([]model.Survey, error)
 func (s *SurveyService) GetSurvey(ctx context.Context, id int64) (*model.Survey, error) {
 	survey, err := s.surveys.GetSurvey(ctx, id)
 	if err != nil {
-		if err == repository.ErrNotFound {
+		if errors.Is(err, repository.ErrNotFound) {
 			return nil, apperror.NotFound("survey_not_found", "survey not found")
 		}
 		return nil, apperror.Internal("get_survey_failed", "failed to get survey")
